@@ -30,12 +30,12 @@ export class Nav {
       {
         label: 'Home',
         icon: 'pi pi-home',
-        path: 'home',
+        path: '/home',
       },
       {
         label: 'Products',
         icon: 'pi pi-amazon',
-        path: 'products',
+        path: '/products',
       },
     ];
   }
