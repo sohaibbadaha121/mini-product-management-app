@@ -1,8 +1,7 @@
 import { Component } from '@angular/core';
 
 import { Nav } from '../home-nav/nav/nav/nav';
-import { ProductList } from '../product-list/product-list';
-import { Router } from '@angular/router';
+import { RouterLink, RouterOutlet, Router } from '@angular/router';
 
 @Component({
   selector: 'app-home',
