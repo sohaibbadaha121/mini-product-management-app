@@ -20,9 +20,15 @@ export class ProductList {
     },
     {
       ProductID: 2,
-      ProductName: 'sd',
-      UnitPrice: 1,
-      Category: 'v',
+      ProductName: 'iphone',
+      UnitPrice: 2000,
+      Category: 'electronics',
+    },
+    {
+      ProductID: 3,
+      ProductName: 'Macbook',
+      UnitPrice: 3000,
+      Category: 'electronics',
     },
   ];
 }
