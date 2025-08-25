@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { KENDO_GRID } from '@progress/kendo-angular-grid';
 import { Product } from './model';
-import { Nav } from '../home-nav-foteer/nav/nav/nav';
+import { Nav } from '../home-nav/nav/nav/nav';
 
 @Component({
   selector: 'app-product-list',
