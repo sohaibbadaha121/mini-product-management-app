@@ -10,6 +10,6 @@ export class Dataservice {
   private productsSignal = signal<ProductIN[]>(Products);
 
   get() {
-    return this.productsSignal();
+    return this.productsSignal;
   }
 }

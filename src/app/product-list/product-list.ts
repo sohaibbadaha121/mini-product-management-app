@@ -14,10 +14,10 @@ import { Nav } from '../home-nav/nav/nav/nav';
 export class ProductList {
   constructor(private service: Dataservice) {}
 
-  s: any;
+  products: any;
 
   ngOnInit() {
-    this.s = this.service.get();
-    console.log(this.s);
+    this.products = this.service.get();
+    console.log(this.products());
   }
 }
