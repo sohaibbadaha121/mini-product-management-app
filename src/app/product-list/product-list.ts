@@ -1,3 +1,4 @@
+import { Dataservice } from './../services/Data-productsServ/dataservice';
 import { Component } from '@angular/core';
 import { KENDO_GRID } from '@progress/kendo-angular-grid';
 import { Product } from './model';
@@ -11,18 +12,12 @@ import { Nav } from '../home-nav/nav/nav/nav';
   standalone: true,
 })
 export class ProductList {
-  public gridData: Product[] = [
-    {
-      ProductID: 1,
-      ProductName: 'Chai',
-      UnitPrice: 18,
-      Category: 'Beverages',
-    },
-    {
-      ProductID: 2,
-      ProductName: 'iphone',
-      UnitPrice: 2000,
-      Category: '',
-    },
-  ];
+  constructor(private service: Dataservice) {}
+
+  s: any;
+
+  ngOnInit() {
+    this.s = this.service.get();
+    console.log(this.s);
+  }
 }

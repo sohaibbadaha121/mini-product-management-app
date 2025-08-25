@@ -19,4 +19,16 @@ export const Products: ProductIN[] = [
     UnitPrice: 3000,
     Category: 'electronics',
   },
+  {
+    ProductID: 4,
+    ProductName: 'Orange',
+    UnitPrice: 4,
+    Category: 'Fruits',
+  },
+  {
+    ProductID: 5,
+    ProductName: 'Banana',
+    UnitPrice: 3,
+    Category: 'Fruits',
+  },
 ];
