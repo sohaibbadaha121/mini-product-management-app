@@ -1,19 +1,20 @@
-import { Series } from './../../../node_modules/@progress/kendo-angular-schematics/src/chart/schema.d';
 import { Dataservice } from './../services/Data-productsServ/dataservice';
 import { Component } from '@angular/core';
 import { KENDO_GRID } from '@progress/kendo-angular-grid';
-import { Product } from './model';
+
 import { Nav } from '../home-nav/nav/nav/nav';
+import { ButtonModule } from 'primeng/button';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-product-list',
-  imports: [KENDO_GRID, Nav],
+  imports: [KENDO_GRID, Nav, ButtonModule],
   templateUrl: './product-list.html',
   styleUrl: './product-list.css',
   standalone: true,
 })
 export class ProductList {
-  constructor(private service: Dataservice) {}
+  constructor(private service: Dataservice, private router: Router) {}
 
   products: any;
 
@@ -23,5 +24,8 @@ export class ProductList {
   }
   delete(id: number) {
     this.service.delete(id);
+  }
+  gotoaddform() {
+    this.router.navigate(['/products/addform']);
   }
 }

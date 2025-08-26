@@ -10,6 +10,14 @@ export const routes: Routes = [
     path: 'products',
     loadComponent: () =>
       import('./product-list/product-list').then((c) => c.ProductList),
+    children: [
+      {
+        path: 'addform',
+        loadComponent: () =>
+          import('./addform/addform/addform').then((c) => c.Addform),
+      },
+    ],
   },
+
   { path: '', redirectTo: 'home', pathMatch: 'full' },
 ];

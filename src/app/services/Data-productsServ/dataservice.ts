@@ -29,8 +29,14 @@ export class Dataservice {
     if (this.isBrowser()) {
       try {
         const productsLS = localStorage.getItem('products');
-        if (productsLS !== null) {
-          return JSON.parse(productsLS);
+        if (productsLS) {
+          const parsed: ProductIN[] = JSON.parse(productsLS);
+          if (parsed.length > 0) {
+            return parsed;
+          } else {
+            localStorage.setItem('products', JSON.stringify(Products));
+            return Products;
+          }
         } else {
           localStorage.setItem('products', JSON.stringify(Products));
           return Products;
