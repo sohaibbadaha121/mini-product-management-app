@@ -1,3 +1,4 @@
+import { Series } from './../../../node_modules/@progress/kendo-angular-schematics/src/chart/schema.d';
 import { Dataservice } from './../services/Data-productsServ/dataservice';
 import { Component } from '@angular/core';
 import { KENDO_GRID } from '@progress/kendo-angular-grid';
