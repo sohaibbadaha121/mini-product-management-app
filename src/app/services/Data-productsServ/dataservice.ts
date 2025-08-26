@@ -28,10 +28,16 @@ export class Dataservice {
   private loadFromLocalStorage(): ProductIN[] {
     if (this.isBrowser()) {
       try {
-        localStorage.setItem('products', JSON.stringify(Products));
+        const productsLS = localStorage.getItem('products');
+        if (productsLS !== null) {
+          return JSON.parse(productsLS);
+        } else {
+          localStorage.setItem('products', JSON.stringify(Products));
+          return Products;
+        }
+      } catch {
+        console.log('error');
         return Products;
-      } catch (error) {
-        console.log(error);
       }
     }
     return Products;
@@ -46,8 +52,18 @@ export class Dataservice {
 
   setProducts(products: ProductIN[]) {
     if (this.isBrowser()) {
-      localStorage.setItem('products', JSON.stringify(products));
+      try {
+        localStorage.setItem('products', JSON.stringify(products));
+      } catch {
+        console.log('error');
+      }
     }
     this.productsSignal.set(products);
+  }
+  delete(productid: number) {
+    const productsafterdelete = this.productsSignal().filter(
+      (d) => d.ProductID !== productid
+    );
+    this.setProducts(productsafterdelete);
   }
 }

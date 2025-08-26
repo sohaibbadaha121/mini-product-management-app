@@ -21,4 +21,7 @@ export class ProductList {
     this.products = this.service.get();
     console.log(this.products());
   }
+  delete(id: number) {
+    this.service.delete(id);
+  }
 }

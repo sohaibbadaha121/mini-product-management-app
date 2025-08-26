@@ -5,4 +5,9 @@
   <kendo-grid-column field="ProductName" title="Name"> </kendo-grid-column>
   <kendo-grid-column field="Category" title="Category"> </kendo-grid-column>
   <kendo-grid-column field="UnitPrice" title="Price"></kendo-grid-column>
+  <kendo-grid-column title="Delete" [width]="80">
+    <ng-template kendoGridCellTemplate let-dataItem>
+      <button (click)="delete(dataItem.ProductID)">Delete</button>
+    </ng-template>
+  </kendo-grid-column>
 </kendo-grid>
