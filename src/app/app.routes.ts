@@ -16,6 +16,11 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./addform/addform/addform').then((c) => c.Addform),
       },
+      {
+        path: 'edit',
+        loadComponent: () =>
+          import('./editform/editform/editform').then((c) => c.Editform),
+      },
     ],
   },
 

@@ -1,3 +1,4 @@
+import { Product } from './model';
 import { Dataservice } from './../services/Data-productsServ/dataservice';
 import { Component } from '@angular/core';
 import { KENDO_GRID } from '@progress/kendo-angular-grid';
@@ -27,5 +28,8 @@ export class ProductList {
   }
   gotoaddform() {
     this.router.navigate(['/products/addform']);
+  }
+  edit(Produt: any) {
+    this.router.navigate(['/products/edit']);
   }
 }
