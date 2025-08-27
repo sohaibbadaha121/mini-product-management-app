@@ -72,4 +72,18 @@ export class Dataservice {
     );
     this.setProducts(productsafterdelete);
   }
+
+  addproduct(Product: any) {
+    const signal = this.productsSignal();
+    const newsignal = [...signal, Product];
+    console.log(newsignal);
+    this.productsSignal.set(newsignal);
+    if (this.isBrowser()) {
+      try {
+        localStorage.setItem('products', JSON.stringify(newsignal));
+      } catch {
+        console.log('error');
+      }
+    }
+  }
 }

@@ -1,1 +1,74 @@
-<p>addform works!</p>
+<div class="form">
+  <h1>Add Product Form</h1>
+  <form #form="ngForm" (ngSubmit)="getDataForm(form)">
+    <div>
+      <label for="ProductID"> ID </label>
+      <input
+        type="number "
+        placeholder="ProductID"
+        name="ProductID"
+        [(ngModel)]="ProductData.ProductID"
+        #ProductID="ngModel"
+        required
+      />
+      @if (ProductID.touched && ProductID.dirty) { @if
+      (ProductID.getError('required')) {
+      <p class="errorP">ProductID is Required</p>
+
+      } }
+    </div>
+
+    <div>
+      <label for="ProductName">Name</label>
+      <input
+        type="text "
+        class="form-control"
+        placeholder="ProductName"
+        name="ProductName"
+        [(ngModel)]="ProductData.ProductName"
+        #ProductName="ngModel"
+        required
+      />
+
+      @if (ProductName.touched && ProductName.dirty ) { @if
+      (ProductName.getError('required')) {
+      <p class="errorP">ProductName is Required</p>
+
+      } }
+    </div>
+
+    <div>
+      <label for="UnitPrice">Price </label>
+      <input
+        type="number "
+        placeholder="Price"
+        name="UnitPrice"
+        [(ngModel)]="ProductData.UnitPrice"
+        #UnitPrice="ngModel"
+        required
+      />
+      @if (UnitPrice.touched && UnitPrice.dirty) { @if
+      (UnitPrice.getError('required')) {
+      <p class="errorP">UnitPrice is Required</p>
+
+      } }
+    </div>
+    <div>
+      <label for="Category">Category </label>
+      <input
+        type="text "
+        placeholder="Category"
+        name="Category"
+        [(ngModel)]="ProductData.Category"
+        #Category="ngModel"
+        required
+      />
+      @if (Category.touched && Category.dirty) { @if
+      (ProductID.getError('required')) {
+      <p class="errorP">Category is Required</p>
+
+      } }
+    </div>
+    <button>Add</button>
+  </form>
+</div>

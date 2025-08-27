@@ -4,11 +4,11 @@ import { KENDO_GRID } from '@progress/kendo-angular-grid';
 
 import { Nav } from '../home-nav/nav/nav/nav';
 import { ButtonModule } from 'primeng/button';
-import { Router } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-product-list',
-  imports: [KENDO_GRID, Nav, ButtonModule],
+  imports: [KENDO_GRID, Nav, ButtonModule, RouterOutlet],
   templateUrl: './product-list.html',
   styleUrl: './product-list.css',
   standalone: true,

@@ -1,4 +1,5 @@
 <app-nav></app-nav>
+
 <br />
 <kendo-grid [data]="products()">
   <kendo-grid-column field="ProductID" title="ID"> </kendo-grid-column>
@@ -14,3 +15,4 @@
 <div class="addbtn">
   <p-button label="Add Product" (click)="gotoaddform()" />
 </div>
+<router-outlet> </router-outlet>
