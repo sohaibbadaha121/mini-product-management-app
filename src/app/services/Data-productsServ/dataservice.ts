@@ -93,4 +93,14 @@ export class Dataservice {
   saveeditedproduct(Product: any) {
     this.editedproduct.set(Product);
   }
+
+  update(product: any) {
+    const newdata = this.productsSignal().map((p) => {
+      if (p.ProductID === product.ProductID) {
+        return product;
+      } else return p;
+    });
+    this.productsSignal.set(newdata);
+    this.setProducts(newdata);
+  }
 }

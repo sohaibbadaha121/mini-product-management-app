@@ -44,7 +44,6 @@ export class Editform {
   initfromcontrols(): void {
     this.ProductID = new FormControl(this.product.ProductID, [
       Validators.required,
-      Validators.minLength(3),
     ]);
     this.ProductName = new FormControl(this.product.ProductName, [
       Validators.required,
@@ -75,6 +74,11 @@ export class Editform {
   }
 
   save() {
-    alert('hi from sohaib ');
+    if (this.editdata.valid) {
+      console.log(this.editdata.value);
+      this.service.update(this.editdata.value);
+      this.router.navigate(['/products']);
+    }
+    alert('invalid form');
   }
 }
