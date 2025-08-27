@@ -29,7 +29,9 @@ export class ProductList {
   gotoaddform() {
     this.router.navigate(['/products/addform']);
   }
-  edit(Produt: any) {
+  edit(Product: any) {
+    this.service.saveeditedproduct(Product);
+    console.log(Product);
     this.router.navigate(['/products/edit']);
   }
 }

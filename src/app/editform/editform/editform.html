@@ -1,1 +1,51 @@
-<p>editform works!</p>
+<div class="container">
+  <h1>Edit form</h1>
+  <form [formGroup]="editdata" (ngSubmit)="save()">
+    <div class="field">
+      <p-inputgroup>
+        <input id="text" formControlName="ProductID" placeholder="ProductID" />
+      </p-inputgroup>
+    </div>
+
+    <div class="field">
+      <p-inputgroup>
+        <input
+          id="text"
+          formControlName="ProductName"
+          placeholder="ProductName"
+        />
+      </p-inputgroup>
+      <div class="valdition">
+        @if(ProductName.touched && ProductName.dirty){
+        @if(ProductName.getError('required')){
+        <p-message severity="error"> ProductName is required</p-message>
+        } }
+      </div>
+    </div>
+    <div class="field">
+      <p-inputgroup>
+        <input id="text" formControlName="UnitPrice" placeholder="UnitPrice" />
+      </p-inputgroup>
+      <div class="valdition">
+        @if(UnitPrice.touched && UnitPrice.dirty){
+        @if(UnitPrice.getError('required')){
+        <p-message severity="error"> UnitPrice is required</p-message>
+        } }
+      </div>
+    </div>
+    <div class="field">
+      <p-inputgroup>
+        <input id="text" formControlName="Category" placeholder="Category" />
+      </p-inputgroup>
+      <div class="valdition">
+        @if(Category.touched && Category.dirty){
+        @if(Category.getError('required')){
+        <p-message severity="error"> Category is required</p-message>
+        } }
+      </div>
+    </div>
+    <div class="card flex justify-center">
+      <button type="submit">Save</button>
+    </div>
+  </form>
+</div>

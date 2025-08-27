@@ -1,3 +1,4 @@
+import { Product } from './../../product-list/model';
 // i faced an issue wiht localStorage where i kept getting a reference error  i couldnot figure out of exact reason behind it , so i had to rely on ai to help me solve the problem
 // this is my code before ai fixing
 // export class Dataservice
@@ -9,7 +10,7 @@
 // get() { return this.productsSignal; }
 // setProducts(products: ProductIN[]) { localStorage.setItem('products', JSON.stringify(products)); this.productsSignal.set(products); } }
 
-import { Injectable, signal, inject } from '@angular/core';
+import { Injectable, signal, inject, numberAttribute } from '@angular/core';
 import { ProductIN } from '../../sharedData/interface/product-in';
 import { Products } from '../../sharedData/Products';
 import { isPlatformBrowser } from '@angular/common';
@@ -85,5 +86,11 @@ export class Dataservice {
         console.log('error');
       }
     }
+  }
+
+  editedproduct = signal<ProductIN[] | null>(null);
+
+  saveeditedproduct(Product: any) {
+    this.editedproduct.set(Product);
   }
 }

@@ -12,15 +12,20 @@
   border-radius: 1rem;
 }
 label {
+  display: block; /* 👈 makes label appear above input */
   font-size: 0.9rem;
   font-weight: 500;
   color: #444;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.3rem; /* space between label and input */
+  margin-right: 0; /* remove side spacing */
 }
 
 input {
+  display: block; /* ensures full width alignment under label */
+  width: 100%; /* input fills form width */
   padding: 0.6rem 0.8rem;
   border: 1px solid #d1d5db;
   border-radius: 0.5rem;
   font-size: 0.95rem;
+  margin-bottom: 0.8rem; /* space below each input */
 }
