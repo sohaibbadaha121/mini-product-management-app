@@ -11,13 +11,13 @@ export const Products: ProductIN[] = [
     ProductID: 2,
     ProductName: 'iphone',
     UnitPrice: 2000,
-    Category: 'electronics',
+    Category: 'Electronics',
   },
   {
     ProductID: 3,
     ProductName: 'Macbook',
     UnitPrice: 3000,
-    Category: 'electronics',
+    Category: 'Electronics',
   },
   {
     ProductID: 4,

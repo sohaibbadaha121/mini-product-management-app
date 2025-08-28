@@ -78,7 +78,8 @@ export class Editform {
       console.log(this.editdata.value);
       this.service.update(this.editdata.value);
       this.router.navigate(['/products']);
+    } else {
+      alert('invalid form');
     }
-    alert('invalid form');
   }
 }

@@ -1,7 +1,15 @@
 <app-nav></app-nav>
-
 <br />
-<kendo-grid [data]="products()">
+<label
+  >Select Category
+  <br />
+  <kendo-dropdownlist
+    [data]="Categoryslist"
+    [(ngModel)]="Category"
+  ></kendo-dropdownlist>
+</label>
+<br />
+<kendo-grid [data]="products() | categorypipe : Category">
   <kendo-grid-column field="ProductID" title="ID"> </kendo-grid-column>
   <kendo-grid-column field="ProductName" title="Name"> </kendo-grid-column>
   <kendo-grid-column field="Category" title="Category"> </kendo-grid-column>
