@@ -1,0 +1,70 @@
+<div class="container">
+  <h1>Edit Form</h1>
+  <form [formGroup]="editdata" (ngSubmit)="save()">
+    <div class="field">
+      <label for="ProductID">ID</label>
+      <p-inputgroup>
+        <input
+          id="ProductID"
+          formControlName="ProductID"
+          placeholder="ProductID"
+        />
+      </p-inputgroup>
+    </div>
+
+    <div class="field">
+      <label for="ProductName">Name</label>
+      <p-inputgroup>
+        <input
+          id="ProductName"
+          formControlName="ProductName"
+          placeholder="ProductName"
+        />
+      </p-inputgroup>
+      <div class="valdition">
+        @if(ProductName.touched && ProductName.dirty){
+        @if(ProductName.getError('required')){
+        <p-message severity="error">ProductName is required</p-message>
+        } }
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="UnitPrice">Price</label>
+      <p-inputgroup>
+        <input
+          id="UnitPrice"
+          formControlName="UnitPrice"
+          placeholder="UnitPrice"
+        />
+      </p-inputgroup>
+      <div class="valdition">
+        @if(UnitPrice.touched && UnitPrice.dirty){
+        @if(UnitPrice.getError('required')){
+        <p-message severity="error">UnitPrice is required</p-message>
+        } }
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="Category">Category</label>
+      <p-inputgroup>
+        <input
+          id="Category"
+          formControlName="Category"
+          placeholder="Category"
+        />
+      </p-inputgroup>
+      <div class="valdition">
+        @if(Category.touched && Category.dirty){
+        @if(Category.getError('required')){
+        <p-message severity="error">Category is required</p-message>
+        } }
+      </div>
+    </div>
+
+    <div class="card flex justify-center">
+      <button type="submit">Save</button>
+    </div>
+  </form>
+</div>

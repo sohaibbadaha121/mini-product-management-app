@@ -1,3 +1,47 @@
+# Product Management App (Angular + Kendo UI + PrimeNG)
+
+This project is a simple **Product Management App** built with **Angular**.  
+It demonstrates how to:
+
+- Display a list of products in a **Kendo Grid**.
+- Add, edit, and delete products.
+- Filter products by category using a **custom Angular pipe**.
+- Navigate between pages using Angular Router.
+- Use UI libraries like **Kendo UI** and **PrimeNG**.
+
+---
+
+## 🚀 Features
+
+- **Product List View**:
+  - Shows products in a Kendo Grid.
+  - Each row has `Edit` and `Delete` actions.
+- **Filtering**:
+  - Dropdown list to filter products by category (`All`, `Electronics`, `Clothing`, `Food`, ...).
+  - Custom `categorypipe` implemented for case-insensitive filtering.
+- **Product Management**:
+  - Add new products.
+  - Edit existing products.
+  - Delete products.
+- **Navigation**:
+  - Router-based navigation (`/products`, `/products/addform`, `/products/edit`).
+
+---
+
+## 🛠️ Technologies Used
+
+- [Angular](https://angular.io/) (Standalone components)
+- [Kendo UI for Angular](https://www.telerik.com/kendo-angular-ui/components/)
+  - Grid
+  - DropdownList
+- [PrimeNG](https://primeng.org/) (`p-button`)
+- TypeScript
+- Custom Pipes
+
+## Demo
+
+[Watch the demo on Youtube](https://youtu.be/am3V8Plscsk).
+
 # MiniProductManagementApp
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.1.

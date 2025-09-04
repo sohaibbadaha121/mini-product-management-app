@@ -1,0 +1,31 @@
+<app-nav></app-nav>
+<br />
+<label
+  >Select Category
+  <br />
+  <kendo-dropdownlist
+    [data]="Categoryslist"
+    [(ngModel)]="Category"
+  ></kendo-dropdownlist>
+</label>
+<br />
+<kendo-grid [data]="products() | categorypipe : Category">
+  <kendo-grid-column field="ProductID" title="ID"> </kendo-grid-column>
+  <kendo-grid-column field="ProductName" title="Name"> </kendo-grid-column>
+  <kendo-grid-column field="Category" title="Category"> </kendo-grid-column>
+  <kendo-grid-column field="UnitPrice" title="Price"></kendo-grid-column>
+  <kendo-grid-column title="Delete" [width]="80">
+    <ng-template kendoGridCellTemplate let-dataItem>
+      <button (click)="delete(dataItem.ProductID)">Delete</button>
+    </ng-template>
+  </kendo-grid-column>
+  <kendo-grid-column title="Edit" [width]="80">
+    <ng-template kendoGridCellTemplate let-dataItem>
+      <button (click)="edit(dataItem)">Edit</button>
+    </ng-template>
+  </kendo-grid-column>
+</kendo-grid>
+<div class="addbtn">
+  <p-button label="Add Product" (click)="gotoaddform()" />
+</div>
+<router-outlet> </router-outlet>
